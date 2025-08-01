@@ -1,0 +1,46 @@
+# Rust build artifacts
+target/
+Cargo.lock
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Log files
+*.log
+logs/
+bot.log
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+
+# Build artifacts
+build/
+dist/
+
+# Sensitive files
+*.key
+*.pem
+id.json
+wallet.json
+
+# Test files
+test_telegram.rs
+balance_bot/
+
+# Archive files
+*.tar.gz
+*.zip
+mev-bot-complete/

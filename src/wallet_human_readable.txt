@@ -1,0 +1,12 @@
+🔐 SUPREMEBOT WALLET BACKUP
+==============================
+📅 Created: 2025-08-01 10:15:10
+💳 Public Key: 9cUxR7UmQnRCRDu7KPvpNhNqqAonY6S4isdRqVyGZ6hM
+🔑 Private Key: 4KBYTFVYwngW2TAjFfKEsy4kexDWnbrf1eepxaNYhkx2mLV4zzK3vSNLcZ8AvB7a79g636ThNyXz1QYBeY53YA8w
+💰 Balance: 0 SOL
+📁 Backup Path: wallet_backups/wallet_backup.txt
+
+⚠️  IMPORTANT: Keep this file safe!
+💡 You can restore this wallet anytime
+📱 Use /balance in Telegram to check balance
+==============================

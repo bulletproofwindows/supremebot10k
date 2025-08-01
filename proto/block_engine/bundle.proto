@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package block_engine;
+
+service BundleService {
+  rpc SendBundle(SendBundleRequest) returns (SendBundleResponse);
+  rpc GetBundleStatus(GetBundleStatusRequest) returns (GetBundleStatusResponse);
+  rpc SubscribeBundles(SubscribeBundlesRequest) returns (stream BundleNotification);
+}
+
+message SendBundleRequest {
+  Bundle bundle = 1;
+  uint64 tip = 2;
+  uint64 max_search_duration = 3;
+  uint64 max_retries = 4;
+}
+
+message SendBundleResponse {
+  string bundle_id = 1;
+  BundleStatus status = 2;
+  string error_message = 3;
+}
+
+message GetBundleStatusRequest {
+  string bundle_id = 1;
+}
+
+message GetBundleStatusResponse {
+  BundleStatus status = 1;
+  string error_message = 2;
+}
+
+message SubscribeBundlesRequest {
+  // Empty for now, can be extended with filters
+}
+
+message BundleNotification {
+  Bundle bundle = 1;
+  string bundle_id = 2;
+  BundleStatus status = 3;
+}
+
+message Bundle {
+  BundleHeader header = 1;
+  repeated bytes transactions = 2;
+}
+
+message BundleHeader {
+  uint64 slot = 1;
+  string block_hash = 2;
+  uint64 tip = 3;
+}
+
+enum BundleStatus {
+  BUNDLE_STATUS_UNSPECIFIED = 0;
+  BUNDLE_STATUS_PENDING = 1;
+  BUNDLE_STATUS_CONFIRMED = 2;
+  BUNDLE_STATUS_FAILED = 3;
+  BUNDLE_STATUS_EXPIRED = 4;
+} 
